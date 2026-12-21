@@ -1,0 +1,19 @@
+# Point clouds and generated outputs (the scan is downloaded separately; see README)
+*.ply
+*.pcd
+*.las
+*.laz
+trial_outputs/
+outputs/
+removed_outputs/
+corner_outputs_fast/
+iteration_stats.csv
+
+# Python and Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# macOS
+.DS_Store
