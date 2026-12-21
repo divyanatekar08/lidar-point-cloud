@@ -1,24 +1,34 @@
-# lidar-point-cloud
-<h3 align="center" style="font-family:'Times New Roman', Times, serif;">Transient Object Removal in LiDAR</h3>
+# Transient Object Removal in Urban LiDAR Point Clouds
 
-<h5 style="font-family:'Times New Roman', Times, serif;">
-Hello, I am Divya Natekar, a graduate student at New York University, pursuing an MS in Applied Urban Science & Informatics at the Center for Urban Science + Progress (CUSP), at Tandon School of Engineering.
-<br><br>
-This GitHub repository is focused on showcasing the programs and other associated workings that I have developed as a part of my Summer 2025 research project, under the guidance of Professor Debra Laefer. My project was focused on LiDAR data processing and transient object removal, thus simulating a realistic terrestrial laser scanning system, in order to improve visibility and occlusion-based filtering in dense urban environments.
-</h5>
+NYU CUSP guided research, Summer 2025, under the guidance of Professor Debra Laefer. Awarded the NYU Tandon CUSP Experiential Learning Scholarship.
 
-<p>
-  <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2h1YXE3bnBjcjU1dGhvZmducXpueGkwY3B6d3gxMTU4emllaXFjYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/llarwdtFqG63IlqUR1/giphy.gif"
-       alt="Animated Laser Scanner"
-       style="width: 90px; height: auto;">
-</p>
+Dense LiDAR scans of a city street pick up people and vehicles that are only passing through. This project removes those transient objects from scans of the Jay St – Willoughby St intersection in Brooklyn, keeping the permanent buildings and street structure, by simulating a terrestrial laser scanner (TLS) and filtering for visibility and occlusion.
 
-<h3 align="left">Contact Info:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/divya-natekar" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="divya-natekar" height="30" width="40" /></a>
-</p>
+## Approach
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/> </a> <a href="https://flutter.dev" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/flutterio/flutterio-icon.svg" alt="flutter" width="40" height="40"/> </a> <a href="https://cloud.google.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" alt="gcp" width="40" height="40"/> </a> <a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/> </a> <a href="https://pandas.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/2ae2a900d2f041da66e950e4d48052658d850630/icons/pandas/pandas-original.svg" alt="pandas" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> <a href="https://scikit-learn.org/" target="_blank" rel="noreferrer"> <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" alt="scikit_learn" width="40" height="40"/> </a> <a href="https://seaborn.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://seaborn.pydata.org/_images/logo-mark-lightbg.svg" alt="seaborn" width="40" height="40"/> </a> </p>
+- **Scanner simulation:** a terrestrial laser scanner is placed at each of the intersection's four corners, and points are filtered corner by corner so occlusions are seen from several angles.
+- **KNN classification:** a K-Nearest Neighbors model, trained on a hand-cleaned reference cloud (`manual-filtering.ply`) and a noise cloud (`jw-noise-points.ply`), labels each point as transient or permanent. Voxelisation, RANSAC and feature engineering prepare the data.
+- **Octree-based KNN:** octree downsampling and a KD-Tree make the neighbor searches faster and lighter on memory.
+- **24 trials:** every order of the four corners, run in two passes, for 192 outputs in all, to compare filtering results.
 
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=divyanatekar08&show_icons=true&locale=en" alt="divyanatekar08" /></p>
+## Notebooks
+
+| Notebook | What it does |
+|---|---|
+| `Machine_Learning_Model-Using-KNN.ipynb` | Main KNN filtering pipeline with RANSAC, voxelisation and feature engineering |
+| `Machine_Learning_Model-KNN-24_Trials.ipynb` | The same filtering across all 24 corner orders, in two passes |
+| `LiDAR_Using_Octree_based_KNN.ipynb` | Octree downsampling and KD-Tree KNN filtering |
+| `sweep-scanner-program.ipynb`, `2D-horizontal-sweep-Task-B.ipynb`, `new-3d-prob-sweep-scan.ipynb` | Simulated sweep scanners with line-of-sight occlusion |
+| `scanner-at-fixed-origin.ipynb`, `2D-grid-points-excluded-and-remaining.ipynb` | Visibility filtering from a fixed scanner position |
+| `3D-triangle-problem.ipynb`, `right-angled-triangle-problem.ipynb`, `isosceles-triangle-problem.ipynb` | 3D triangle geometry checks on the point cloud |
+| `sketchfab-lidar-mesh.ipynb` | Exporting LiDAR meshes to Sketchfab |
+
+`LiDAR_Presentation_Using_ML_KNN.pdf` presents the method and results. A 3D view of the scan is on [Sketchfab](https://skfb.ly/6TPSy).
+
+## Tools
+
+Python, Open3D, scikit-learn, NumPy, pandas, SciPy, Matplotlib, trimesh
+
+## Author
+
+Divya Natekar, MS in Urban Data Science, NYU Tandon School of Engineering ([LinkedIn](https://www.linkedin.com/in/divya-yeshwant-natekar/) · [Portfolio](https://divya-natekar-portfolio.vercel.app))
