@@ -11,6 +11,8 @@
 
 NYU CUSP Guided Research · Summer 2025 · Advisor: Prof. Debra Laefer
 
+Presented at the BATWorks Climate Event and the NYU CUSP Fall Showcase
+
 </div>
 
 ![Top-down view of the Jay St – Willoughby St scan, original and voxelised at 0.12 m](docs/images/voxelisation.jpg)
@@ -96,7 +98,7 @@ Removals per pass from the main notebook's run:
 - After 16 passes, 923,259 points remain, before the final alignment (step 7 under [Method](#method)).
 - The 24 corner-order trials write their per-pass counts to `trial_outputs/trial_removal_summary.csv` and plot how the different orders compare.
 
-`LiDAR_Presentation_Using_ML_KNN.pdf` summarises the method and results with figures.
+`LiDAR_Presentation_Using_ML_KNN.pdf` summarises the method and results with figures. The work was presented at the **BATWorks Climate Event** and the **NYU CUSP Fall Showcase**.
 
 ## Repository structure
 
